@@ -144,6 +144,8 @@
       chip_dev: 'Dev em formação',
       chip_support: 'Suporte técnico',
       chip_citrix: 'Citrix XenApp/XenDesktop',
+      stack_title: 'Tecnologias que já usei',
+      stack_aria: 'Tecnologias',
       projects_title: 'Meus projetos',
       projects_intro: 'Separados por origem. O que fiz, minha contribuição e as tecnologias usadas em cada um.',
       projects_academic: '🎓 Acadêmicos',
@@ -173,7 +175,7 @@
       info_courses_title: '📜 Cursos e certificações',
       info_courses_desc: 'IT Essentials; Fundamentos da Experiência do Cliente; Introdução ao Customer Experience.',
       info_languages_title: '🌎 Idiomas',
-      info_languages_desc: 'Português: nativo.',
+      info_languages_desc: 'Português: nativo. Inglês: intermediário, com foco técnico.',
       contact_title: 'Bora trocar uma ideia?',
       footer_text: 'Feito com curiosidade por Paulo · Fatec Jacareí — DSM'
     },
@@ -194,6 +196,8 @@
       chip_dev: 'Developer in training',
       chip_support: 'Technical support',
       chip_citrix: 'Citrix XenApp/XenDesktop',
+      stack_title: 'Technologies I\'ve used',
+      stack_aria: 'Technologies',
       projects_title: 'My projects',
       projects_intro: 'Separated by origin. What I did, my contribution, and the technologies used in each one.',
       projects_academic: '🎓 Academic',
@@ -223,7 +227,7 @@
       info_courses_title: '📜 Courses and certifications',
       info_courses_desc: 'IT Essentials; Customer Experience Fundamentals; Introduction to Customer Experience.',
       info_languages_title: '🌎 Languages',
-      info_languages_desc: 'Portuguese: native.',
+      info_languages_desc: 'Portuguese: native. English: intermediate, technical focus.',
       contact_title: 'Let\'s chat?',
       footer_text: 'Made with curiosity by Paulo · Fatec Jacareí — DSM'
     }
