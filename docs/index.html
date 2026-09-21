@@ -1,11 +1,229 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Portfólio - PAULO ROGERIO OLIVETTI JUNIOR</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Rogerio Olivetti Junior — Portfólio</title>
+<meta name="description" content="Portfólio digital de Paulo Rogerio Olivetti Junior, estudante de Desenvolvimento de Software Multiplataforma na Fatec Jacareí.">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Bem vindo ao Portfólio de PAULO ROGERIO OLIVETTI JUNIOR</h1>
+
+<a class="skip-link" href="#conteudo" data-i18n="skip_link">Ir para o conteúdo</a>
+
+<canvas id="bg-network" aria-hidden="true"></canvas>
+
+<nav class="navbar" aria-label="Navegação principal" data-i18n-aria="nav_aria">
+  <span class="navbar__brand">Paulo<span class="navbar__brand-dot">.</span>dev</span>
+  <ul class="navbar__links">
+    <li>
+      <a href="#apresentacao" data-nav>
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+        <span data-i18n="nav_about">Sobre</span>
+      </a>
+    </li>
+    <li>
+      <a href="#projetos" data-nav>
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+        <span data-i18n="nav_projects">Projetos</span>
+      </a>
+    </li>
+    <li>
+      <a href="#informacoes" data-nav>
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        <span data-i18n="nav_info">Info</span>
+      </a>
+    </li>
+    <li>
+      <a href="#contato" data-nav>
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 6.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="nav_contact">Contato</span>
+      </a>
+    </li>
+  </ul>
+  <div class="language-toggle" id="language-toggle">
+    <input type="checkbox" id="lang-checkbox" class="lang-checkbox" role="switch" aria-label="Alternar idioma" data-i18n-aria="lang_toggle">
+    <label for="lang-checkbox" class="lang-slider">
+      <span class="lang-label lang-label--pt">PT</span>
+      <span class="lang-slider-dot"></span>
+      <span class="lang-label lang-label--en">EN</span>
+    </label>
+  </div>
+</nav>
+
+<main id="conteudo">
+
+  <!-- ================= HERO / APRESENTAÇÃO ================= -->
+  <section id="apresentacao" class="section hero">
+    <div class="glass hero__card">
+      <div class="hero__photo-wrap">
+        <img src="img/foto.jpg" alt="Foto de Paulo Rogerio Olivetti Junior" width="150" height="150" fetchpriority="high" class="hero__photo">
+      </div>
+
+      <div class="hero__text">
+        <p class="hero__eyebrow" data-i18n="hero_semester">2º semestre 2026 · DSM · Fatec Jacareí</p>
+        <h1 class="hero__title"><span data-i18n="hero_hi">Oi, eu sou o</span> <span class="gradient-text">Paulo</span> 👋</h1>
+        <p class="hero__lead" data-i18n="hero_lead">
+          Analista de Suporte migrando de cabeça pro desenvolvimento web —
+          curioso, cheio de ideias e sempre testando alguma coisa nova.
+        </p>
+        <p class="hero__body" data-i18n="hero_body">
+          Há mais de 10 anos em TI corporativa, com forte atuação em suporte N2/N3 e Citrix XenApp/XenDesktop, e agora tô construindo minhas habilidades de front-end e back-end na Fatec. O plano é juntar essas duas bagagens pra criar coisas completas, do servidor até a tela.
+        </p>
+
+        <ul class="chip-list" aria-label="Áreas de atuação" data-i18n-aria="chips_aria">
+          <li class="chip chip--purple">
+            <svg viewBox="0 0 24 24" class="icon"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6.5l-3 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="chip_dev">Dev em formação</span>
+          </li>
+          <li class="chip chip--cyan">
+            <svg viewBox="0 0 24 24" class="icon"><path d="M4 5h16v10H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 19h6M12 15v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-i18n="chip_support">Suporte técnico</span>
+          </li>
+          <li class="chip chip--pink">
+            <svg viewBox="0 0 24 24" class="icon"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-i18n="chip_citrix">Citrix XenApp/XenDesktop</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETOS ================= -->
+  <section id="projetos" class="section">
+    <h2 class="section__title">
+      <span class="section__title-icon section__title-icon--purple">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+      </span>
+      <span data-i18n="projects_title">Meus projetos</span>
+    </h2>
+    <p class="section__intro" data-i18n="projects_intro">Separados por origem. O que fiz, minha contribuição e as tecnologias usadas em cada um.</p>
+
+    <div class="project-tabs">
+      <div class="project-category">
+        <h3 class="project-tabs__title project-tabs__title--purple" data-i18n="projects_academic">🎓 Acadêmicos</h3>
+        <div class="card-grid">
+          <article class="glass card card--purple">
+            <div class="card__cover card__cover--purple card__cover--filled" data-cover-gif="img/scrum-do-zero.gif">
+              <span class="card__cover-title">Scrum do Zero</span>
+            </div>
+            <div class="card__head">
+              <h4 data-i18n="card_title_academic">Scrum do Zero (Projeto Integrador 1DSM)</h4>
+              <span class="card__sem" data-i18n="card_sem_academic">1DSM · 1º Sem. 2026</span>
+            </div>
+            <p data-i18n="card_desc_academic">Portal web de certificação interna em Scrum, com cadastro, provas por nível, acompanhamento de progresso e emissão de certificado. Time de 7 pessoas ao longo de 3 sprints.</p>
+            <p class="card__contrib"><strong data-i18n="card_contrib_label">Contribuição pessoal:</strong> <span data-i18n="card_contrib_academic">Scrum Master do time e, com um colega, responsável pelo front-end: wireframes, identidade visual, telas de autenticação, progresso e resultados, e a integração do login com a navegação.</span></p>
+            <div class="tech-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Figma</span>
+            </div>
+            <a class="card__link" href="https://github.com/teamzerodsm/ABP-1DSM" target="_blank" rel="noopener" data-i18n="card_link">Ver repositório →</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="project-category">
+        <h3 class="project-tabs__title project-tabs__title--cyan" data-i18n="projects_professional">💼 Profissionais</h3>
+        <div class="card-grid">
+          <article class="glass card card--cyan">
+            <div class="card__cover card__cover--cyan card__cover--filled" data-cover-gif="img/em-construcao.gif">
+              <span class="card__cover-title" aria-hidden="true">🚧</span>
+            </div>
+            <div class="card__head">
+              <h4 data-i18n="card_title_professional">Em construção</h4>
+              <span class="card__sem" data-i18n="card_sem_professional">Em breve</span>
+            </div>
+            <p data-i18n="card_desc_professional">Ainda não tenho um projeto profissional de desenvolvimento para mostrar: minha experiência profissional hoje é em suporte e infraestrutura. Este espaço será atualizado quando ele existir.</p>
+            <a class="card__link" href="https://www.linkedin.com/in/paulo-olivetti-569541102/" target="_blank" rel="noopener" data-i18n="card_link_professional">Ver minha trajetória no LinkedIn →</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="project-category">
+        <h3 class="project-tabs__title project-tabs__title--pink" data-i18n="projects_personal">🚀 Pessoais</h3>
+        <div class="card-grid">
+          <article class="glass card card--pink">
+            <div class="card__cover card__cover--pink card__cover--filled" data-cover-gif="img/encurta.gif">
+              <img class="card__cover-logo" src="img/encurta-logo.svg" alt="" width="56" height="56">
+              <span class="card__cover-title">encurta</span>
+            </div>
+            <div class="card__head">
+              <h4 data-i18n="card_title_personal">encurta: encurtador de links</h4>
+              <span class="card__sem" data-i18n="card_sem_personal">Projeto pessoal · 2º Sem. 2026</span>
+            </div>
+            <p data-i18n="card_desc_personal">Encurtador de links com painel de métricas: cada clique vira um gráfico por dia, de cada link ou de todos somados. Interface em português e inglês.</p>
+            <p class="card__contrib"><strong data-i18n="card_contrib_label">Contribuição pessoal:</strong> <span data-i18n="card_contrib_personal">Do zero ao ar: API em Node.js e Express, banco PostgreSQL, painel em JavaScript puro servido por nginx, tudo em Docker Compose e publicado numa VM gratuita da Oracle Cloud.</span></p>
+            <div class="tech-tags">
+              <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">nginx</span><span class="tag">JavaScript</span>
+            </div>
+            <a class="card__link" href="https://github.com/pauloolivetti/encurta" target="_blank" rel="noopener" data-i18n="card_link">Ver repositório →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INFORMAÇÕES COMPLEMENTARES ================= -->
+  <section id="informacoes" class="section">
+    <h2 class="section__title">
+      <span class="section__title-icon section__title-icon--cyan">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <span data-i18n="info_title">Informações complementares</span>
+    </h2>
+
+    <div class="info-grid">
+      <div class="glass info-card">
+        <h3 data-i18n="info_education_title">🎓 Formação acadêmica</h3>
+        <p data-i18n="info_education_desc">Desenvolvimento de Software Multiplataforma — Fatec Jacareí (em andamento, ingresso 2º Sem. 2026).</p>
+      </div>
+      <div class="glass info-card">
+        <h3 data-i18n="info_skills_title">🛠️ Conhecimentos técnicos</h3>
+        <p data-i18n="info_skills_desc">Infraestrutura e suporte, ambientes Citrix XenApp/XenDesktop. Adicione aqui as linguagens e ferramentas de desenvolvimento conforme for aprendendo.</p>
+      </div>
+      <div class="glass info-card">
+        <h3 data-i18n="info_courses_title">📜 Cursos e certificações</h3>
+        <p data-i18n="info_courses_desc">Liste aqui certificações relevantes, quando houver.</p>
+      </div>
+      <div class="glass info-card">
+        <h3 data-i18n="info_languages_title">🌎 Idiomas</h3>
+        <p data-i18n="info_languages_desc">Liste os idiomas e o nível de cada um.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTATO ================= -->
+  <section id="contato" class="section">
+    <h2 class="section__title">
+      <span class="section__title-icon section__title-icon--pink">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 6.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span data-i18n="contact_title">Bora trocar uma ideia?</span>
+    </h2>
+
+    <div class="contact-grid">
+      <a class="glass contact-card" href="https://github.com/pauloolivetti" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="icon icon--big"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.1 6.9 9.4.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5C19.1 20.1 22 16.4 22 12c0-5.5-4.5-10-10-10Z"/></svg>
+        <span>
+          <strong>GitHub</strong>
+          github.com/pauloolivetti
+        </span>
+      </a>
+      <a class="glass contact-card" href="https://www.linkedin.com/in/paulo-olivetti-569541102/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="icon icon--big"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10v6.5M7.5 7.5v.01M11.5 16.5V10m0 2.2c0-1.3.9-2.4 2.2-2.4 1.4 0 2.3 1 2.3 2.6v3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>
+          <strong>LinkedIn</strong>
+          linkedin.com/in/paulo-olivetti-569541102
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p data-i18n="footer_text">Feito com curiosidade por Paulo · Fatec Jacareí — DSM</p>
+  </footer>
+
+</main>
+
+<script src="js/script.js"></script>
 </body>
 </html>
