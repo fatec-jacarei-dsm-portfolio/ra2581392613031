@@ -596,3 +596,46 @@ main {
   .hero__stack { flex-basis: 100%; align-self: stretch; }
   .stack-grid { grid-template-columns: repeat(auto-fill, 48px); }
 }
+
+/* ============================================================
+   Carrossel de projetos: cada categoria mostra um card por vez,
+   lado a lado, e as três colunas ficam sempre alinhadas
+   ============================================================ */
+.project-tabs { align-items: stretch; }
+.project-category .card-grid { flex: 1; }
+.card-grid.is-carousel {
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-top: 6px;
+  margin-top: -6px;
+  overscroll-behavior-x: contain;
+}
+.card-grid.is-carousel::-webkit-scrollbar { display: none; }
+.card-grid.is-carousel > .card { scroll-snap-align: start; }
+.carousel-nav {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  margin-top: 1rem; min-height: 2.25rem;
+}
+.carousel-nav--empty { visibility: hidden; }
+.carousel-btn {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text);
+  font: 700 1.1rem/1 inherit; transition: background 0.2s ease, opacity 0.2s ease;
+}
+.carousel-btn:hover:not(:disabled) { background: rgba(255,255,255,0.16); }
+.carousel-btn:disabled { opacity: 0.35; cursor: default; }
+.carousel-btn:focus-visible, .carousel-dot:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.carousel-dots { display: flex; gap: 0.45rem; }
+.carousel-dot {
+  width: 0.55rem; height: 0.55rem; border-radius: 99px; padding: 0; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.3); transition: width 0.2s ease, background 0.2s ease;
+}
+.carousel-dot[aria-current="true"] { width: 1.4rem; background: var(--cyan); }
+@media (prefers-reduced-motion: reduce) {
+  .card-grid.is-carousel { scroll-behavior: auto; }
+}

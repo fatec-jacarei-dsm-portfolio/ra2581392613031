@@ -302,3 +302,87 @@
     img.src = cover.getAttribute('data-cover-gif');
   });
 })();
+
+// ============================================================
+// Carrossel de projetos
+// Categorias com mais de um card viram carrossel (setas + bolinhas).
+// As que têm um card só ganham um espaço vazio do mesmo tamanho,
+// para as três colunas continuarem alinhadas.
+// ============================================================
+(function () {
+  var en = function () { return document.documentElement.lang === 'en'; };
+
+  document.querySelectorAll('.project-category .card-grid').forEach(function (grid) {
+    var cards = grid.querySelectorAll('.card');
+    var nav = document.createElement('div');
+    nav.className = 'carousel-nav';
+    grid.parentNode.appendChild(nav);
+
+    if (cards.length < 2) {
+      nav.classList.add('carousel-nav--empty');
+      nav.setAttribute('aria-hidden', 'true');
+      return;
+    }
+
+    grid.classList.add('is-carousel');
+    grid.setAttribute('tabindex', '0');
+
+    var prev = document.createElement('button');
+    var next = document.createElement('button');
+    prev.type = next.type = 'button';
+    prev.className = next.className = 'carousel-btn';
+    prev.textContent = '‹';
+    next.textContent = '›';
+
+    var dots = document.createElement('div');
+    dots.className = 'carousel-dots';
+    var dotEls = [];
+    cards.forEach(function (card, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'carousel-dot';
+      d.addEventListener('click', function () { go(i); });
+      dots.appendChild(d);
+      dotEls.push(d);
+    });
+
+    nav.appendChild(prev);
+    nav.appendChild(dots);
+    nav.appendChild(next);
+
+    function current() {
+      return Math.round(grid.scrollLeft / grid.clientWidth);
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      grid.scrollTo({ left: i * grid.clientWidth });
+    }
+    function update() {
+      var i = current();
+      prev.disabled = i <= 0;
+      next.disabled = i >= cards.length - 1;
+      prev.setAttribute('aria-label', en() ? 'Previous project' : 'Projeto anterior');
+      next.setAttribute('aria-label', en() ? 'Next project' : 'Próximo projeto');
+      dotEls.forEach(function (d, k) {
+        d.setAttribute('aria-current', k === i ? 'true' : 'false');
+        d.setAttribute('aria-label', (en() ? 'Project ' : 'Projeto ') + (k + 1));
+      });
+      cards.forEach(function (c, k) {
+        if (k === i) c.removeAttribute('inert'); else c.setAttribute('inert', '');
+      });
+    }
+
+    prev.addEventListener('click', function () { go(current() - 1); });
+    next.addEventListener('click', function () { go(current() + 1); });
+    grid.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    var t;
+    grid.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 80); });
+    window.addEventListener('resize', update);
+    var toggle = document.getElementById('lang-checkbox');
+    if (toggle) toggle.addEventListener('change', update);
+    update();
+  });
+})();
