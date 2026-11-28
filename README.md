@@ -14,4 +14,7 @@
 
 **Vídeos de Apresentação**
 
-🎤 2DSM - [Vídeo](https://youtu.be/tflALifvCzU)
+🎤 2DSM - [Vídeo](https://youtu.be/tflALifvCzU)  
+🎤 4DSM - Vídeo  
+🎤 6DSM - Vídeo
+---
